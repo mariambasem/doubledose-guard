@@ -85,12 +85,7 @@ def top_chunks(chunks, query, k=5):
 
 
 st.set_page_config(page_title="DoubleDose Guard", page_icon="💊")
-st.html("""
-<style>
-.stApp {background: linear-gradient(160deg, #CCFBF1, #EDE9FE); color: #134E4A;}
-[data-testid="stHeader"] {background: transparent;}
-</style>
-""")
+
 
 try:
     key = st.secrets.get("GOOGLE_API_KEY", "").strip()
