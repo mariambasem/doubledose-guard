@@ -1,27 +1,75 @@
 # DoubleDose Guard
 
-Finds repeated active ingredients across medicine boxes, from photos.
+By Mariam
 
-## How it works
-1. Google Gemini reads each box photo.
-2. The user checks and corrects the ingredients.
-3. Plain Python code finds ingredients that appear in more than one box.
-4. RAG: openFDA drug labels are searched with BM25 keyword search.
-5. Gemini writes a report in Arabic or English with sources.
-6. The report can be downloaded or read aloud (gTTS).
+**[Open the app](https://doubledose-guard-cme5adbhgbnuewzw2dymrr.streamlit.app)** | **[GitHub repository](https://github.com/mariambasem/doubledose-guard)**
 
-## Run it (Windows)
-    py -m pip install -r requirements.txt
-    py -m streamlit run app.py
+> A prototype, not medical advice. No warning does not mean the medicines are safe. Ask a pharmacist. Use test data only.
 
-Get a key at https://aistudio.google.com/apikey and either paste it into the sidebar,
-or save it in `.streamlit/secrets.toml` (never commit this file):
+## The idea
+DoubleDose Guard reads photos of medicine boxes and warns you when two boxes contain the same active ingredient.
 
-    GOOGLE_API_KEY = "your-key-here"
+**The problem:** two medicines can have different names but the same ingredient, such as paracetamol in a painkiller and in a cold medicine. Taking both can mean too much of it without knowing.
 
-## Limits
-- A prototype, not medical advice. Ask a pharmacist.
-- No warning found does not mean the medicines are safe.
-- Labels are from the US and may differ from local products.
-- AI can misread photos or make mistakes in reports.
-- Photos, details and report text are sent to Google. Use test data only.
+## What the user does
+1. Chooses the report language: Arabic or English.
+2. Enters age, pregnancy or breastfeeding, and health conditions (Arabic or English).
+3. Ticks a box if the medicines were already taken, which shows an urgent warning.
+4. Uploads photos of the boxes and clicks **Read the boxes**.
+5. Checks and corrects the ingredients, then confirms.
+6. Clicks **Check** to get warnings and a report with sources.
+7. Can download the report or hear it read aloud.
+
+## How it works inside
+| Step | What happens | Tool |
+| --- | --- | --- |
+| 1. Blur check | Very blurry photos are rejected before the AI sees them | Pillow |
+| 2. Read the box | The AI reads the name and ingredients, and returns nothing if unclear | Google Gemini |
+| 3. Output parser | The answer is forced into fixed fields: readable, name, ingredients | LangChain and Pydantic |
+| 4. Human check | The user compares the ingredients with the real boxes | Streamlit |
+| 5. Find duplicates | Names are standardised (paracetamol = acetaminophen) and compared | Python code |
+| 6. Retrieve | US drug labels are fetched and split into small pieces | openFDA |
+| 7. Rank | Keyword search picks the most relevant pieces | BM25 |
+| 8. Write | The AI writes a report using those pieces, with numbered sources | Google Gemini |
+| 9. Extras | Download as a text file or listen as audio | Streamlit and gTTS |
+
+## What RAG means here
+RAG means **retrieve first, then write**. The app collects label text about your ingredients, chooses the best pieces and tells the AI to use only those. You can open the sources and check them.
+
+The duplicate warning does **not** depend on the report: normal code compares the confirmed ingredients.
+
+## Project files
+| File | Purpose |
+| --- | --- |
+| app.py | The whole application |
+| requirements.txt | The packages to install |
+| README.md | The project description |
+| .streamlit/config.toml | The colors |
+| .gitignore | Keeps private files out of Git |
+| .streamlit/secrets.toml | Private key, on your computer only (never uploaded) |
+
+## How to run it
+On your computer (Windows terminal, inside the project folder):
+
+```powershell
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
+```
+
+You need a Google API key in `.streamlit/secrets.toml`, or paste it in the sidebar:
+
+```toml
+GOOGLE_API_KEY = "your-key-here"
+```
+
+Online, use the app link above. The key is kept in Streamlit's Secrets settings.
+
+## What I did
+1. Chose a medical idea that uses RAG.
+2. Built the app and ran it in VS Code.
+3. Fixed sign-in problems and switched to Google Gemini.
+4. Designed the colors.
+5. Tested with real and made-up box images.
+6. Found that a blurry photo was read wrongly, and added protection against it.
+7. Added voice, report download and Arabic health conditions.
+8. Uploaded the code to GitHub and put the app online.
