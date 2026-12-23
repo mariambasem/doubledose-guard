@@ -19,6 +19,18 @@ DoubleDose Guard reads photos of medicine boxes and warns you when two boxes con
 5. Checks and corrects the ingredients, then confirms.
 6. Clicks **Check** to get warnings and a report with sources.
 7. Can download the report or hear it read aloud.
+   Use it online
+
+##This app runs online, not only on one computer. Open the app in a web browser on a computer or phone, with an internet connection.
+
+##What the report shows
+Warnings and interactions found in the US drug labels
+Side effects mentioned in those labels, and when to get medical help
+Safety advice (never a dose or a decision to take a medicine)
+Questions to ask a pharmacist
+Sources you can open and check
+
+The report may not include every warning or side effect.
 
 ## If the photo or ingredients are not clear
 Please upload a **clear photo** that shows the **active ingredients**.
