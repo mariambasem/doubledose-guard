@@ -20,6 +20,15 @@ DoubleDose Guard reads photos of medicine boxes and warns you when two boxes con
 6. Clicks **Check** to get warnings and a report with sources.
 7. Can download the report or hear it read aloud.
 
+## If the photo or ingredients are not clear
+Please upload a **clear photo** that shows the **active ingredients**.
+
+- Photograph the side of the box or the leaflet that lists the active ingredients.
+- Use good light, hold the camera steady and avoid reflections.
+- If the app cannot read a box, it leaves the ingredients empty. Retake the photo, or type the ingredients exactly as written on the box.
+- The app can still make mistakes, so always compare the ingredients with the real box.
+
+
 ## How it works inside
 | Step | What happens | Tool |
 | --- | --- | --- |
@@ -34,9 +43,12 @@ DoubleDose Guard reads photos of medicine boxes and warns you when two boxes con
 | 9. Extras | Download as a text file or listen as audio | Streamlit and gTTS |
 
 ## What RAG means here
-RAG means **retrieve first, then write**. The app collects label text about your ingredients, chooses the best pieces and tells the AI to use only those. You can open the sources and check them.
 
-The duplicate warning does **not** depend on the report: normal code compares the confirmed ingredients.
+RAG means the app **searches first, then writes**.
+
+1. It searches US drug labels for your ingredients.
+2. It picks the most useful parts.
+3. The AI writes a report using those parts, with sources you can check.
 
 ## Project files
 | File | Purpose |
@@ -46,7 +58,7 @@ The duplicate warning does **not** depend on the report: normal code compares th
 | README.md | The project description |
 | .streamlit/config.toml | The colors |
 | .gitignore | Keeps private files out of Git |
-| .streamlit/secrets.toml | Private key, on computer only  |
+| .streamlit/secrets.toml | Private key, on your computer only (never uploaded) |
 
 ## How to run it
 On your computer (Windows terminal, inside the project folder):
