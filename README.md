@@ -46,7 +46,7 @@ The duplicate warning does **not** depend on the report: normal code compares th
 | README.md | The project description |
 | .streamlit/config.toml | The colors |
 | .gitignore | Keeps private files out of Git |
-| .streamlit/secrets.toml | Private key, on your computer only (never uploaded) |
+| .streamlit/secrets.toml | Private key, on computer only  |
 
 ## How to run it
 On your computer (Windows terminal, inside the project folder):
