@@ -59,7 +59,7 @@ py -m streamlit run app.py
 You need a Google API key in `.streamlit/secrets.toml`, or paste it in the sidebar:
 
 ```toml
-GOOGLE_API_KEY = "your-key-here"
+GOOGLE_API_KEY = "my key"
 ```
 
 Online, use the app link above. The key is kept in Streamlit's Secrets settings.
