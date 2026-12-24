@@ -70,7 +70,7 @@ RAG means the app **searches first, then writes**.
 | README.md | The project description |
 | .streamlit/config.toml | The colors |
 | .gitignore | Keeps private files out of Git |
-| .streamlit/secrets.toml | Private key, on your computer only (never uploaded) |
+| .streamlit/secrets.toml | Private key, on  computer only (never uploaded) |
 
 ## How to run it
 On your computer (Windows terminal, inside the project folder):
