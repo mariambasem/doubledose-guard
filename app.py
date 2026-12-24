@@ -97,6 +97,15 @@ if not key:
     key = st.sidebar.text_input("Google API key", type="password").strip()
 
 st.title("DoubleDose Guard")
+dark = st.toggle("🌙 Dark mode")
+bg, box, text = ("#0F172A", "#1E293B", "#F8FAFC") if dark else ("#F0FDFA", "#CCFBF1", "#134E4A")
+st.html(f"""
+<style>
+.stApp {{background: {bg};}}
+.stApp :is(h1, h2, h3, p, label, li, span, small, input, textarea) {{color: {text} !important;}}
+.stApp :is([data-baseweb="input"], [data-baseweb="base-input"], input, textarea, button, [data-testid="stFileUploaderDropzone"]) {{background-color: {box} !important;}}
+</style>
+""")
 
 language = st.radio("Report language", ["Arabic", "English"], horizontal=True)
 age = st.number_input("Age", 0, 120, 30)
