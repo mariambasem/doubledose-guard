@@ -189,8 +189,7 @@ SOURCES:
                     st.session_state.report = (signature, llm().invoke(prompt).text, duplicates, missing, sources)
             except Exception as e:
                 safe_error(e)
-        st.info("No warning found does not mean it is safe. This is a prototype, not medical advice.")
-
+       st.caption("No warning found does not mean it is safe. This is a prototype, not medical advice.")
     if checked and all(boxes):
         for d in sorted(set().union(*boxes)):
             if sum(d in b for b in boxes) > 1:
