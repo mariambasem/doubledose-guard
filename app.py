@@ -108,6 +108,45 @@ st.html(f"""
 </style>
 """)
 
+st.html("""
+<button id="ddg-rec" type="button" style="padding:8px 16px;border-radius:8px;border:1px solid #0F766E;cursor:pointer">⏺ Record screen</button>
+<small id="ddg-note"></small>
+<script>
+(() => {
+  const state = window.ddgRec || (window.ddgRec = {recorder: null});
+  const show = () => {
+    const b = document.getElementById("ddg-rec");
+    if (b) b.textContent = state.recorder ? "⏹ Stop recording" : "⏺ Record screen";
+  };
+  show();
+  document.getElementById("ddg-rec").onclick = async () => {
+    if (state.recorder) { state.recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: true});
+      const recorder = new MediaRecorder(stream);
+      const parts = [];
+      recorder.ondataavailable = e => parts.push(e.data);
+      recorder.onstop = () => {
+        stream.getTracks().forEach(track => track.stop());
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(parts, {type: recorder.mimeType}));
+        link.download = "doubledose_recording." + (recorder.mimeType.includes("mp4") ? "mp4" : "webm");
+        link.click();
+        state.recorder = null;
+        show();
+      };
+      stream.getVideoTracks()[0].onended = () => { if (recorder.state !== "inactive") recorder.stop(); };
+      recorder.start();
+      state.recorder = recorder;
+      show();
+    } catch (err) {
+      document.getElementById("ddg-note").textContent = " Could not record: " + err.name;
+    }
+  };
+})();
+</script>
+""", unsafe_allow_javascript=True)
+
 language = st.radio("Report language", ["Arabic", "English"], horizontal=True)
 age = st.number_input("Age", 0, 120, 30)
 pregnant = st.checkbox("Pregnant or breastfeeding")
