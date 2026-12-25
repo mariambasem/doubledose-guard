@@ -3,7 +3,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoubleDose Guard</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; }
   iframe { width: 100%; height: calc(100% + 50px); border: 0; }
+  #rec { position: fixed; top: 10px; right: 20px; padding: 8px 14px; border-radius: 8px;
+         border: 1px solid #0F766E; background: #CCFBF1; color: #134E4A; cursor: pointer; }
 </style>
 <iframe src="https://doubledose-guard-cme5adbhgbnuewzw2dymrr.streamlit.app/?embed=true" title="DoubleDose Guard"></iframe>
+<button id="rec" type="button">⏺ Record screen</button>
+<script>
+  const button = document.getElementById("rec");
+  let recorder = null;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) button.hidden = true;
+  button.onclick = async () => {
+    if (recorder) { recorder.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: true, preferCurrentTab: true});
+      const parts = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = e => parts.push(e.data);
+      recorder.onstop = () => {
+        stream.getTracks().forEach(track => track.stop());
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob(parts, {type: recorder.mimeType}));
+        link.download = "doubledose_recording." + (recorder.mimeType.includes("mp4") ? "mp4" : "webm");
+        link.click();
+        recorder = null;
+        button.textContent = "⏺ Record screen";
+      };
+      stream.getVideoTracks()[0].onended = () => { if (recorder && recorder.state !== "inactive") recorder.stop(); };
+      recorder.start();
+      button.textContent = "⏹ Stop recording";
+    } catch (err) {
+      alert("Could not record: " + err.name + ". Click again, choose this tab and press Share.");
+    }
+  };
+</script>
