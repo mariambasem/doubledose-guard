@@ -2,7 +2,7 @@
 
 By Mariam
 
-**[Open the app](https://mariambasem.github.io/doubledose-guard/)** | **[GitHub repository](https://github.com/mariambasem/doubledose-guard)**
+**[Open the app](https://mariambasem.github.io/doubledose-guard/?v=2)** | **[GitHub repository](https://github.com/mariambasem/doubledose-guard)**
 
 > A prototype, not medical advice. No warning does not mean the medicines are safe. Ask a pharmacist. Use test data only.
 
