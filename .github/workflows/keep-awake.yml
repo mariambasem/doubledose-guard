@@ -1,0 +1,30 @@
+name: Keep app awake
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: |
+          python - <<'EOF'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto("https://doubledose-guard-cme5adbhgbnuewzw2dymrr.streamlit.app", timeout=120000)
+              page.wait_for_timeout(15000)
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count():
+                  wake.click()
+              page.wait_for_timeout(90000)
+              loaded = any(f.get_by_text("DoubleDose Guard").count() for f in page.frames)
+              browser.close()
+              assert loaded, "App did not load"
+          EOF
