@@ -85,7 +85,7 @@ streamlit run app.py
 
 https://github.com/user-attachments/assets/dd1be9a7-a5fe-4a9e-91c8-3822233d4345
 
-### 🎞️ Arabic explainer video (AI-generated pictures)
+### 🎞️ Arabic explainer video 
 
 https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
@@ -111,7 +111,7 @@ https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
 These checks cannot catch every unclear photo, so users must always compare the ingredients with the real box.
 
-**بالعربية:** إذا كانت صورة الدواء غير واضحة، يطلب التطبيق من المستخدم رفع صورة جديدة واضحة أو كتابة المادة الفعالة كما هي على العلبة.
+
 
 ---
 
