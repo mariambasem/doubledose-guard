@@ -81,24 +81,37 @@ streamlit run app.py
 
 **[Open the app](https://mariambasem.github.io/doubledose-guard/)**
 
-🎬 **[Watch the app demo (screen recording)](
+### 🎬 App demo (screen recording)
 
 https://github.com/user-attachments/assets/dd1be9a7-a5fe-4a9e-91c8-3822233d4345
 
-)**
-
-🎞️ **[Watch the Arabic explainer video](
+### 🎞️ Arabic explainer video (AI-generated pictures)
 
 https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
-
-)** 
 
 ---
 
 # 📈 Results
 
 * A working prototype deployed online.
-* During testing, a blurry label was read as the wrong medicine, so a blur check was added. Users must still confirm the ingredients.
+* A real problem was found during testing and addressed, as described below.
+
+## 🔍 Case: blurry medicine image
+
+**The problem:** a blurry test label that said Paracetamol was read by the app as Ibuprofen. The AI guessed, which is dangerous for a medicine app.
+
+**The solution:**
+
+1. The app checks the photo for blur before sending it to the AI.
+2. The AI must also report whether the ingredient text is readable.
+3. If the photo is rejected, the ingredient box stays empty and the app shows: *"Could not read this box. Retake the photo or type the ingredients."*
+4. The **Check** button stays disabled until every box has an ingredient.
+
+**What the user should do:** upload a new, clear photo that shows the active ingredient, or type it exactly as written on the box.
+
+These checks cannot catch every unclear photo, so users must always compare the ingredients with the real box.
+
+**بالعربية:** إذا كانت صورة الدواء غير واضحة، يطلب التطبيق من المستخدم رفع صورة جديدة واضحة أو كتابة المادة الفعالة كما هي على العلبة.
 
 ---
 
