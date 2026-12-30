@@ -140,7 +140,7 @@ streamlit run app.py
 
 https://github.com/user-attachments/assets/dd1be9a7-a5fe-4a9e-91c8-3822233d4345
 
-### 🎞️ Arabic explainer video (AI-generated pictures)
+### 🎞️ Arabic explainer video 
 
 https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
@@ -156,8 +156,7 @@ Observed during manual testing. These are examples, **not** a measured accuracy 
 | Strip with Arabic and English text (Dispercam) | Read as Piroxicam | ✅ |
 | Blurry test label, after the fix | Box left empty, retake requested | ✅ |
 | Front of a pack with no ingredient list | Box left empty | ✅ |
-| Blurry test label, before the fix | Paracetamol read as Ibuprofen | ❌ Fixed |
-| Dutch spelling "coffeïne" | Not recognised until an alias was added | ⚠️ Improved |
+
 
 ## 🔍 Case: blurry medicine image
 
