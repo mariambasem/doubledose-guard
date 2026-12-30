@@ -148,7 +148,7 @@ https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
 # 📈 Results
 
-Observed during manual testing. These are examples, **not** a measured accuracy score.
+Observed during manual testing. 
 
 | Test | What happened | Outcome |
 | --- | --- | :---: |
