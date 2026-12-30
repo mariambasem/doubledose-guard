@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1200" height="320" rx="24" fill="#0F172A"/>
+<g transform="translate(70 80) rotate(-8 90 80)"><rect width="190" height="140" rx="14" fill="#CCFBF1"/><rect width="190" height="36" rx="14" fill="#0F766E"/><text x="20" y="78" font-size="22" fill="#134E4A">BRAND A</text><text x="20" y="112" font-size="18" fill="#134E4A">paracetamol</text></g>
+<g transform="translate(190 120) rotate(7 90 80)"><rect width="190" height="140" rx="14" fill="#FFEDD5"/><rect width="190" height="36" rx="14" fill="#EA580C"/><text x="20" y="78" font-size="22" fill="#7C2D12">BRAND B</text><text x="20" y="112" font-size="18" fill="#7C2D12">acetaminophen</text></g>
+<text x="440" y="130" font-size="62" font-weight="700" fill="#F8FAFC">DoubleDose Guard</text>
+<text x="442" y="180" font-size="27" fill="#2DD4BF">Two different boxes. The same ingredient?</text>
+<text x="442" y="232" font-size="30" fill="#CBD5E1" direction="ltr">علبتان مختلفتان.. ومادة فعالة واحدة؟</text>
+</svg>
