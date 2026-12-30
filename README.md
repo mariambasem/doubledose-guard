@@ -1,11 +1,11 @@
 <p align="center"><img src="assets/banner.svg" alt="DoubleDose Guard: two different boxes, the same ingredient?" width="100%"></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Python-Streamlit-0F766E" alt="Python and Streamlit">
-<img src="https://img.shields.io/badge/LLM-Gemini%20via%20LangChain-2563EB" alt="Gemini via LangChain">
-<img src="https://img.shields.io/badge/RAG-BM25-7C3AED" alt="RAG with BM25">
-<img src="https://img.shields.io/badge/Reports-Arabic%20%7C%20English-EA580C" alt="Arabic and English">
-<img src="https://img.shields.io/badge/Status-Prototype-64748B" alt="Prototype">
+<a href="https://mariambasem.github.io/doubledose-guard/"><img src="https://img.shields.io/badge/Python-Streamlit-0F766E" alt="Python and Streamlit"></a>
+<a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/LLM-Gemini%20via%20LangChain-2563EB" alt="Gemini via LangChain"></a>
+<a href="#-how-it-works"><img src="https://img.shields.io/badge/RAG-BM25-7C3AED" alt="RAG with BM25"></a>
+<a href="#-features"><img src="https://img.shields.io/badge/Reports-Arabic%20%7C%20English-EA580C" alt="Arabic and English"></a>
+<a href="#-results"><img src="https://img.shields.io/badge/Status-Prototype-64748B" alt="Prototype"></a>
 </p>
 
 <p align="center">
