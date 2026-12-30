@@ -1,3 +1,21 @@
+<p align="center"><img src="assets/banner.svg" alt="DoubleDose Guard: two different boxes, the same ingredient?" width="100%"></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Python-Streamlit-0F766E" alt="Python and Streamlit">
+<img src="https://img.shields.io/badge/LLM-Gemini%20via%20LangChain-2563EB" alt="Gemini via LangChain">
+<img src="https://img.shields.io/badge/RAG-BM25-7C3AED" alt="RAG with BM25">
+<img src="https://img.shields.io/badge/Reports-Arabic%20%7C%20English-EA580C" alt="Arabic and English">
+<img src="https://img.shields.io/badge/Status-Prototype-64748B" alt="Prototype">
+</p>
+
+<p align="center">
+<a href="https://mariambasem.github.io/doubledose-guard/"><b>▶ Open the app</b></a> ·
+<a href="#-demo">Demo</a> ·
+<a href="#-how-it-works">How it works</a> ·
+<a href="#-results">Results</a> ·
+<a href="#%EF%B8%8F-installation">Run it</a>
+</p>
+
 # 🚀 [Tips Hindawi](https://www.tipshindawi.com/) Challenge (November–December) 2026
 
 > 🏆 This repository is my official submission for the [ **Tips Hindawi** ](https://www.tipshindawi.com/) **Challenge (November–December) 2026**.
@@ -18,30 +36,67 @@
 
 # 📖 Project Overview
 
-DoubleDose Guard is a prototype that reads photos of medicine boxes and warns when two boxes contain the same active ingredient, such as paracetamol (acetaminophen) under two brand names. It also searches US drug labels and writes a report with sources in Arabic or English.
+<div dir="rtl">
 
+عندك برد، فأخذت دواءً للبرد. ثم أخذت مسكناً للصداع. اسمان مختلفان، وعلبتان مختلفتان، لكن قد تكون المادة الفعالة واحدة. **DoubleDose Guard** يقرأ صور العلب وينبهك قبل أن يفوتك ذلك.
+
+</div>
+
+Two medicines can have different names and the **same active ingredient**. DoubleDose Guard reads photos of the boxes, asks you to confirm what it read, warns about repeats and writes a report from US drug labels, with sources you can open.
+
+> [!IMPORTANT]
 > This is not medical advice. No warning does not mean the medicines are safe. Ask a pharmacist. Use test data only.
 
 ---
 
 # ✨ Features
 
-* Reads ingredients from box photos, with a check for blurry images
-* The user confirms the ingredients before checking
-* Warns about a repeated active ingredient
-* Report with warnings, safety advice, pharmacist questions and sources
-* Arabic and English, voice reading and report download
+| 1 · Read | 2 · Check | 3 · Understand |
+| :---: | :---: | :---: |
+| <img src="assets/shot1.jpg" alt="Ingredients read from box photos" width="260"> | <img src="assets/shot2.jpg" alt="Duplicate ingredient warning and Arabic report" width="260"> | <img src="assets/shot3.jpg" alt="Blurry photo is not read" width="260"> |
+| Ingredients from box photos | Repeated-ingredient warning | Unclear photo: ask, don't guess |
+
+* Arabic or English report with sources and pharmacist questions
+* Voice reading and report download
+* Health conditions in Arabic or English
 * Light and dark mode
+
+---
+
+# 🧠 How it works
+
+```mermaid
+flowchart TD
+    A[📷 Box photos] --> B{Clear enough?}
+    B -- No --> R[Retake or type the ingredient]
+    B -- Yes --> C[Gemini reads the label]
+    C --> D[👤 User confirms the ingredients]
+    R --> D
+    D --> E[Code finds repeated ingredients]
+    D --> F[openFDA drug labels]
+    F --> G[BM25 picks relevant passages]
+    G --> H[Gemini writes the report with sources]
+    E --> I[⚠️ Warning]
+    H --> J[📄 Read · Listen · Download]
+```
+
+**The key design choice:** the duplicate warning is made by plain code from ingredients the user confirmed. The AI report does not decide it.
+
+| Stage | What this project uses |
+| --- | --- |
+| Label source | openFDA, up to 3 labels per ingredient, linked to DailyMed |
+| Chunking | About 150 words, overlapping by 30 |
+| Retrieval | BM25 keyword search, 5 passages per ingredient |
+| Reading | Gemini with a Pydantic output schema |
+| Report | Gemini, told to use only the retrieved passages and cite them |
+
+The model is instructed to cite; the code does not verify each citation, so open **Sources** to check.
 
 ---
 
 # 🛠️ Technologies Used
 
-* Python and Streamlit
-* Google Gemini through LangChain
-* RAG with BM25 keyword search (rank-bm25)
-* openFDA drug label data, with DailyMed links
-* Pillow, Pydantic, gTTS
+Python · Streamlit · LangChain · Google Gemini · rank-bm25 · Pydantic · Pillow · gTTS · openFDA · GitHub Pages and Actions
 
 ---
 
@@ -85,7 +140,7 @@ streamlit run app.py
 
 https://github.com/user-attachments/assets/dd1be9a7-a5fe-4a9e-91c8-3822233d4345
 
-### 🎞️ Arabic explainer video 
+### 🎞️ Arabic explainer video (AI-generated pictures)
 
 https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
@@ -93,8 +148,16 @@ https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
 # 📈 Results
 
-* A working prototype deployed online.
-* A real problem was found during testing and addressed, as described below.
+Observed during manual testing. These are examples, **not** a measured accuracy score.
+
+| Test | What happened | Outcome |
+| --- | --- | :---: |
+| Two boxes containing paracetamol | Red warning: acetaminophen is in more than one box | ✅ |
+| Strip with Arabic and English text (Dispercam) | Read as Piroxicam | ✅ |
+| Blurry test label, after the fix | Box left empty, retake requested | ✅ |
+| Front of a pack with no ingredient list | Box left empty | ✅ |
+| Blurry test label, before the fix | Paracetamol read as Ibuprofen | ❌ Fixed |
+| Dutch spelling "coffeïne" | Not recognised until an alias was added | ⚠️ Improved |
 
 ## 🔍 Case: blurry medicine image
 
@@ -111,15 +174,22 @@ https://github.com/user-attachments/assets/28488aea-6686-4561-a5d6-1eeb30af190a
 
 These checks cannot catch every unclear photo, so users must always compare the ingredients with the real box.
 
-
+**بالعربية:** إذا كانت صورة الدواء غير واضحة، يطلب التطبيق من المستخدم رفع صورة جديدة واضحة أو كتابة المادة الفعالة كما هي على العلبة.
 
 ---
 
 # 🔮 Future Improvements
 
-* Test with more cases and ask a pharmacist to review reports
-* Add vector search and compare it with keyword search
+* Measure accuracy on a larger test set, including reading mistakes and missed warnings
+* Ask a pharmacist to review reports
+* Add vector search and compare it with BM25
 * Save earlier medicines in a Family Medicine Cabinet
+
+## ⚖️ Known limits
+
+* US labels may not cover European or local products.
+* The AI can misread a photo or make mistakes in the report.
+* Photos, details and report text are sent to Google.
 
 ---
 
