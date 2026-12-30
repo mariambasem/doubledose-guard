@@ -173,7 +173,7 @@ Observed during manual testing. These are examples, **not** a measured accuracy 
 
 These checks cannot catch every unclear photo, so users must always compare the ingredients with the real box.
 
-**بالعربية:** إذا كانت صورة الدواء غير واضحة، يطلب التطبيق من المستخدم رفع صورة جديدة واضحة أو كتابة المادة الفعالة كما هي على العلبة.
+*** إذا كانت صورة الدواء غير واضحة، يطلب التطبيق من المستخدم رفع صورة جديدة واضحة أو كتابة المادة الفعالة كما هي على العلبة.
 
 ---
 
